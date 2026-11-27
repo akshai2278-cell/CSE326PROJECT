@@ -8,26 +8,19 @@
 </head>
 <body>
     <header>
-        <div class="header-box">
-            <div>
-                <h1>Student Achievement Showcase Portal</h1>
-                <p>Centralized Record of Academic, Sports, Cultural &amp; Technical Achievements</p>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="index.html" class="active">Dashboard</a></li>
-                    <li><a href="showcase.html">Showcase</a></li>
-                </ul>
-            </nav>
-        </div>
+        <h1>Student Achievement Showcase Portal</h1>
+        <p>Centralized Record of Academic, Sports, Cultural &amp; Technical Achievements</p>
+        <nav>
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="showcase.html">Showcase</a>
+        </nav>
     </header>
 
     <main>
-        <section id="dashboard">
-            <div class="section-head">
-                <h2>Dashboard Summary</h2>
-                <a href="showcase.html" class="btn-link">Manage All Records &rarr;</a>
-            </div>
+        <!-- Dashboard Stats -->
+        <section>
+            <h2>Dashboard Summary</h2>
+            <a href="showcase.html" class="btn-link">Manage All Records &rarr;</a>
 
             <div class="stats-grid">
                 <div class="stat-card">
@@ -56,17 +49,15 @@
                 <div class="category-item"><span>Technical</span><strong id="catTechnical">0</strong></div>
             </div>
 
-            <p id="progressLabel" class="progress-text">Verification Progress: 0% (0 of 0 Verified)</p>
+            <p id="progressLabel" class="progress-text">Verified: 0% (0 of 0)</p>
             <div class="progress-track">
                 <div id="progressFill" class="progress-fill"></div>
             </div>
         </section>
 
-        <section id="highlights">
-            <div class="section-head">
-                <h2>Verified Highlights</h2>
-                <a href="showcase.html" class="btn-secondary-link">Browse Full Showcase</a>
-            </div>
+        <!-- Verified Highlights -->
+        <section>
+            <h2>Verified Highlights</h2>
             <div id="highlightsGrid" class="highlights-grid"></div>
         </section>
     </main>
