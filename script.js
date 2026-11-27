@@ -30,44 +30,64 @@ function saveAchievements() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(achievements));
     } catch (error) {
-        showMessage("Unable to save data in browser storage.", "error");
+        showBanner("messageBox", "Unable to save data in browser storage.", "error");
     }
 }
 
 function escapeHtml(text) {
-    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 }
 
-function showMessage(text, type) {
-    var box = document.getElementById("modalMessage");
-    if (!box) box = document.getElementById("messageBox");
+function showBanner(elementId, text, type) {
+    var box = document.getElementById(elementId);
     if (!box) return;
     box.textContent = text;
-    box.className = (type === "success") ? "message-box message-success" : "message-box message-error";
+    if (type === "success") {
+        box.className = "message-box message-success";
+    } else {
+        box.className = "message-box message-error";
+    }
 }
 
-function showPageMessage(text, type) {
-    var box = document.getElementById("messageBox");
-    if (!box) return;
-    box.textContent = text;
-    box.className = (type === "success") ? "message-box message-success" : "message-box message-error";
+function hideBanner(elementId) {
+    var box = document.getElementById(elementId);
+    if (box) {
+        box.textContent = "";
+        box.className = "message-box";
+    }
 }
 
 function openModal() {
     var overlay = document.getElementById("modalOverlay");
-    if (overlay) overlay.className = "modal-overlay show";
+    if (overlay) {
+        hideBanner("modalMessage");
+        overlay.className = "modal-overlay show";
+    }
 }
 
 function closeModal() {
     var overlay = document.getElementById("modalOverlay");
-    if (overlay) overlay.className = "modal-overlay";
+    if (overlay) {
+        overlay.className = "modal-overlay";
+    }
     resetForm();
 }
 
 function updateDashboard() {
+    if (!document.getElementById("totalCount")) return;
+
     var total = achievements.length;
-    var verified = 0, pending = 0, rejected = 0;
-    var academic = 0, sports = 0, cultural = 0, technical = 0;
+    var verified = 0;
+    var pending = 0;
+    var rejected = 0;
+    var academic = 0;
+    var sports = 0;
+    var cultural = 0;
+    var technical = 0;
 
     for (var i = 0; i < achievements.length; i++) {
         var item = achievements[i];
@@ -81,77 +101,109 @@ function updateDashboard() {
         else if (item.category === "Technical") technical++;
     }
 
-    var el;
-    el = document.getElementById("totalCount"); if (el) el.textContent = total;
-    el = document.getElementById("verifiedCount"); if (el) el.textContent = verified;
-    el = document.getElementById("pendingCount"); if (el) el.textContent = pending;
-    el = document.getElementById("rejectedCount"); if (el) el.textContent = rejected;
-    el = document.getElementById("catAcademic"); if (el) el.textContent = academic;
-    el = document.getElementById("catSports"); if (el) el.textContent = sports;
-    el = document.getElementById("catCultural"); if (el) el.textContent = cultural;
-    el = document.getElementById("catTechnical"); if (el) el.textContent = technical;
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("verifiedCount").textContent = verified;
+    document.getElementById("pendingCount").textContent = pending;
+    document.getElementById("rejectedCount").textContent = rejected;
+
+    document.getElementById("catAcademic").textContent = academic;
+    document.getElementById("catSports").textContent = sports;
+    document.getElementById("catCultural").textContent = cultural;
+    document.getElementById("catTechnical").textContent = technical;
 
     var percent = total > 0 ? Math.round((verified / total) * 100) : 0;
-    el = document.getElementById("progressLabel");
-    if (el) el.textContent = "Verification Progress: " + percent + "% (" + verified + " of " + total + " Verified)";
-    el = document.getElementById("progressFill");
-    if (el) el.style.width = percent + "%";
+    document.getElementById("progressLabel").textContent =
+        "Verification Progress: " + percent + "% (" + verified + " of " + total + " Verified)";
+    document.getElementById("progressFill").style.width = percent + "%";
+}
+
+function renderHighlights() {
+    var grid = document.getElementById("highlightsGrid");
+    if (!grid) return;
+
+    var cardsHtml = "";
+    var count = 0;
+
+    for (var i = 0; i < achievements.length; i++) {
+        if (achievements[i].status === "Verified") {
+            var r = achievements[i];
+            cardsHtml +=
+                "<div class='highlight-card'>" +
+                    "<div class='highlight-top'>" +
+                        "<span class='tag'>" + escapeHtml(r.category) + "</span>" +
+                        "<span class='year-text'>" + escapeHtml(r.year) + "</span>" +
+                    "</div>" +
+                    "<h4>" + escapeHtml(r.event) + "</h4>" +
+                    "<p class='highlight-student'>" + escapeHtml(r.name) + " &bull; " + escapeHtml(r.dept) + "</p>" +
+                    "<p class='highlight-desc'>" + escapeHtml(r.desc) + "</p>" +
+                "</div>";
+            count++;
+            if (count === 3) break;
+        }
+    }
+
+    if (count === 0) {
+        grid.innerHTML = "<p class='empty-text'>No verified achievements yet.</p>";
+    } else {
+        grid.innerHTML = cardsHtml;
+    }
 }
 
 function displayTable() {
     var tbody = document.getElementById("tableBody");
     if (!tbody) return;
 
-    var searchEl = document.getElementById("searchInput");
-    var catEl = document.getElementById("filterCategory");
-    var yearEl = document.getElementById("filterYear");
-    var statusEl = document.getElementById("filterStatus");
-
-    var query = searchEl ? searchEl.value.trim().toLowerCase() : "";
-    var catFilter = catEl ? catEl.value : "All";
-    var yearFilter = yearEl ? yearEl.value : "All";
-    var statusFilter = statusEl ? statusEl.value : "All";
+    var query = document.getElementById("searchInput").value.trim().toLowerCase();
+    var catFilter = document.getElementById("filterCategory").value;
+    var yearFilter = document.getElementById("filterYear").value;
+    var statusFilter = document.getElementById("filterStatus").value;
 
     var filtered = [];
     for (var i = 0; i < achievements.length; i++) {
         var rec = achievements[i];
-        var matchSearch = query === "" ||
+        var matchSearch =
+            query === "" ||
             rec.name.toLowerCase().indexOf(query) !== -1 ||
             rec.regNo.toLowerCase().indexOf(query) !== -1 ||
             rec.dept.toLowerCase().indexOf(query) !== -1 ||
-            rec.event.toLowerCase().indexOf(query) !== -1;
+            rec.event.toLowerCase().indexOf(query) !== -1 ||
+            rec.desc.toLowerCase().indexOf(query) !== -1;
 
-        if (matchSearch && (catFilter === "All" || rec.category === catFilter) &&
-            (yearFilter === "All" || rec.year === yearFilter) &&
-            (statusFilter === "All" || rec.status === statusFilter)) {
+        var matchCat = (catFilter === "All" || rec.category === catFilter);
+        var matchYear = (yearFilter === "All" || rec.year === yearFilter);
+        var matchStatus = (statusFilter === "All" || rec.status === statusFilter);
+
+        if (matchSearch && matchCat && matchYear && matchStatus) {
             filtered.push(rec);
         }
     }
 
-    var countEl = document.getElementById("resultsCount");
-    if (countEl) countEl.textContent = "Showing " + filtered.length + " of " + achievements.length + " records";
+    document.getElementById("resultsCount").textContent =
+        "Showing " + filtered.length + " of " + achievements.length + " records";
 
     if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px; color:#6b6560;">No records match your search.</td></tr>';
+        tbody.innerHTML = "<tr><td colspan='7' class='empty-cell'>No achievement records match your search or filters.</td></tr>";
         return;
     }
 
     var rowsHtml = "";
     for (var j = 0; j < filtered.length; j++) {
         var r = filtered[j];
-        var vBtn = (r.status === "Verified") ? "Unverify" : "Verify";
-        rowsHtml += "<tr>" +
-            "<td><strong>" + escapeHtml(r.name) + "</strong><span class='sub-text'>Reg: " + escapeHtml(r.regNo) + "</span></td>" +
-            "<td>" + escapeHtml(r.dept) + "</td>" +
-            "<td>" + escapeHtml(r.category) + "</td>" +
-            "<td><strong>" + escapeHtml(r.event) + "</strong><span class='sub-text'>" + escapeHtml(r.desc) + "</span></td>" +
-            "<td>" + escapeHtml(r.year) + "</td>" +
-            "<td><span class='badge badge-" + escapeHtml(r.status) + "'>" + escapeHtml(r.status) + "</span></td>" +
-            "<td><div class='action-group'>" +
-            "<button type='button' class='action-btn' onclick='toggleVerify(" + r.id + ")'>" + vBtn + "</button>" +
-            "<button type='button' class='action-btn' onclick='editRecord(" + r.id + ")'>Edit</button>" +
-            "<button type='button' class='action-btn' onclick='deleteRecord(" + r.id + ")'>Delete</button>" +
-            "</div></td></tr>";
+        var verifyBtnText = (r.status === "Verified") ? "Unverify" : "Verify";
+        rowsHtml +=
+            "<tr>" +
+                "<td><strong>" + escapeHtml(r.name) + "</strong><span class='sub-text'>Reg: " + escapeHtml(r.regNo) + "</span></td>" +
+                "<td>" + escapeHtml(r.dept) + "</td>" +
+                "<td>" + escapeHtml(r.category) + "</td>" +
+                "<td><strong>" + escapeHtml(r.event) + "</strong><span class='sub-text'>" + escapeHtml(r.desc) + "</span></td>" +
+                "<td>" + escapeHtml(r.year) + "</td>" +
+                "<td><span class='badge badge-" + escapeHtml(r.status) + "'>" + escapeHtml(r.status) + "</span></td>" +
+                "<td><div class='action-group'>" +
+                    "<button type='button' class='action-btn' onclick='toggleVerify(" + r.id + ")'>" + verifyBtnText + "</button>" +
+                    "<button type='button' class='action-btn' onclick='editRecord(" + r.id + ")'>Edit</button>" +
+                    "<button type='button' class='action-btn action-delete' onclick='deleteRecord(" + r.id + ")'>Delete</button>" +
+                "</div></td>" +
+            "</tr>";
     }
     tbody.innerHTML = rowsHtml;
 }
@@ -159,14 +211,20 @@ function displayTable() {
 function clearErrors() {
     var ids = ["errName", "errRegNo", "errDept", "errCategory", "errYear", "errStatus", "errEvent", "errDesc"];
     for (var i = 0; i < ids.length; i++) {
-        var el = document.getElementById(ids[i]);
-        if (el) el.textContent = "";
+        document.getElementById(ids[i]).textContent = "";
     }
+}
+
+function clearInputFields() {
+    document.getElementById("achievementForm").reset();
+    hideBanner("modalMessage");
+    clearErrors();
 }
 
 function validateForm() {
     clearErrors();
     var valid = true;
+
     var name = document.getElementById("studentName").value.trim();
     var regNo = document.getElementById("regNo").value.trim();
     var dept = document.getElementById("department").value;
@@ -174,7 +232,7 @@ function validateForm() {
     var eventTitle = document.getElementById("eventTitle").value.trim();
     var desc = document.getElementById("description").value.trim();
 
-    if (!/^[A-Za-z\s]{3,50}$/.test(name)) {
+    if (!/^[A-Za-z.\s]{3,50}$/.test(name)) {
         document.getElementById("errName").textContent = "Enter 3 to 50 letters only.";
         valid = false;
     }
@@ -204,7 +262,7 @@ function validateForm() {
 function handleFormSubmit(event) {
     event.preventDefault();
     if (!validateForm()) {
-        showMessage("Please fix the errors below.", "error");
+        showBanner("modalMessage", "Please fix the validation errors below.", "error");
         return;
     }
 
@@ -222,18 +280,21 @@ function handleFormSubmit(event) {
 
     if (editingId !== null) {
         for (var i = 0; i < achievements.length; i++) {
-            if (achievements[i].id === editingId) { achievements[i] = recordData; break; }
+            if (achievements[i].id === editingId) {
+                achievements[i] = recordData;
+                break;
+            }
         }
-        showPageMessage("Record updated successfully.", "success");
+        showBanner("messageBox", "Updated achievement record for " + recordData.name + ".", "success");
     } else {
         achievements.unshift(recordData);
-        showPageMessage("New achievement added successfully.", "success");
+        showBanner("messageBox", "Added new achievement record for " + recordData.name + ".", "success");
     }
 
     saveAchievements();
-    resetForm();
     closeModal();
     updateDashboard();
+    renderHighlights();
     displayTable();
 }
 
@@ -242,7 +303,6 @@ function editRecord(id) {
         if (achievements[i].id === id) {
             var rec = achievements[i];
             editingId = id;
-            document.getElementById("editId").value = id;
             document.getElementById("studentName").value = rec.name;
             document.getElementById("regNo").value = rec.regNo;
             document.getElementById("department").value = rec.dept;
@@ -251,6 +311,7 @@ function editRecord(id) {
             document.getElementById("status").value = rec.status;
             document.getElementById("eventTitle").value = rec.event;
             document.getElementById("description").value = rec.desc;
+
             document.getElementById("formHeading").textContent = "Update Achievement Record";
             document.getElementById("submitBtn").textContent = "Update Achievement";
             clearErrors();
@@ -263,11 +324,16 @@ function editRecord(id) {
 function toggleVerify(id) {
     for (var i = 0; i < achievements.length; i++) {
         if (achievements[i].id === id) {
-            achievements[i].status = (achievements[i].status === "Verified") ? "Pending" : "Verified";
+            if (achievements[i].status === "Verified") {
+                achievements[i].status = "Pending";
+            } else {
+                achievements[i].status = "Verified";
+            }
             saveAchievements();
             updateDashboard();
+            renderHighlights();
             displayTable();
-            showPageMessage("Status updated for " + achievements[i].name + ".", "success");
+            showBanner("messageBox", "Updated status for " + achievements[i].name + " to " + achievements[i].status + ".", "success");
             break;
         }
     }
@@ -277,34 +343,39 @@ function deleteRecord(id) {
     var updatedList = [];
     var deletedName = "";
     for (var i = 0; i < achievements.length; i++) {
-        if (achievements[i].id === id) deletedName = achievements[i].name;
-        else updatedList.push(achievements[i]);
+        if (achievements[i].id === id) {
+            deletedName = achievements[i].name;
+        } else {
+            updatedList.push(achievements[i]);
+        }
     }
     achievements = updatedList;
-    if (editingId === id) resetForm();
+    if (editingId === id) {
+        resetForm();
+    }
     saveAchievements();
     updateDashboard();
+    renderHighlights();
     displayTable();
-    showPageMessage("Deleted record for " + deletedName + ".", "success");
+    showBanner("messageBox", "Deleted achievement record for " + deletedName + ".", "success");
 }
 
 function resetForm() {
     editingId = null;
-    var el;
-    el = document.getElementById("editId"); if (el) el.value = "";
-    el = document.getElementById("achievementForm"); if (el) el.reset();
-    el = document.getElementById("formHeading"); if (el) el.textContent = "Add Achievement Record";
-    el = document.getElementById("submitBtn"); if (el) el.textContent = "Add Achievement";
-    el = document.getElementById("modalMessage"); if (el) el.className = "message-box";
+    if (!document.getElementById("achievementForm")) return;
+    document.getElementById("achievementForm").reset();
+    document.getElementById("formHeading").textContent = "Add Achievement Record";
+    document.getElementById("submitBtn").textContent = "Add Achievement";
+    hideBanner("modalMessage");
     clearErrors();
 }
 
 function resetFilters() {
-    var el;
-    el = document.getElementById("searchInput"); if (el) el.value = "";
-    el = document.getElementById("filterCategory"); if (el) el.value = "All";
-    el = document.getElementById("filterYear"); if (el) el.value = "All";
-    el = document.getElementById("filterStatus"); if (el) el.value = "All";
+    if (!document.getElementById("searchInput")) return;
+    document.getElementById("searchInput").value = "";
+    document.getElementById("filterCategory").value = "All";
+    document.getElementById("filterYear").value = "All";
+    document.getElementById("filterStatus").value = "All";
     displayTable();
 }
 
@@ -314,50 +385,58 @@ function restoreSampleData() {
     resetForm();
     resetFilters();
     updateDashboard();
-    showPageMessage("Sample data restored.", "success");
+    renderHighlights();
+    showBanner("messageBox", "Sample student achievement data restored.", "success");
 }
 
 function initApp() {
     loadAchievements();
 
-    var form = document.getElementById("achievementForm");
-    if (form) form.addEventListener("submit", handleFormSubmit);
+    if (document.getElementById("achievementForm")) {
+        document.getElementById("achievementForm").addEventListener("submit", handleFormSubmit);
+        document.getElementById("clearFormBtn").addEventListener("click", clearInputFields);
+        document.getElementById("cancelModalBtn").addEventListener("click", closeModal);
+    }
 
-    var clearBtn = document.getElementById("clearFormBtn");
-    if (clearBtn) clearBtn.addEventListener("click", resetForm);
-
-    var searchInput = document.getElementById("searchInput");
-    if (searchInput) searchInput.addEventListener("input", displayTable);
-
-    var filterCat = document.getElementById("filterCategory");
-    if (filterCat) filterCat.addEventListener("change", displayTable);
-
-    var filterYear = document.getElementById("filterYear");
-    if (filterYear) filterYear.addEventListener("change", displayTable);
-
-    var filterStatus = document.getElementById("filterStatus");
-    if (filterStatus) filterStatus.addEventListener("change", displayTable);
-
-    var resetBtn = document.getElementById("resetFiltersBtn");
-    if (resetBtn) resetBtn.addEventListener("click", resetFilters);
-
-    var restoreBtn = document.getElementById("restoreDataBtn");
-    if (restoreBtn) restoreBtn.addEventListener("click", restoreSampleData);
+    if (document.getElementById("searchInput")) {
+        document.getElementById("searchInput").addEventListener("input", displayTable);
+        document.getElementById("filterCategory").addEventListener("change", displayTable);
+        document.getElementById("filterYear").addEventListener("change", displayTable);
+        document.getElementById("filterStatus").addEventListener("change", displayTable);
+        document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+        document.getElementById("restoreDataBtn").addEventListener("click", restoreSampleData);
+    }
 
     var openBtn = document.getElementById("openModalBtn");
-    if (openBtn) openBtn.addEventListener("click", openModal);
+    if (openBtn) {
+        openBtn.addEventListener("click", function() {
+            resetForm();
+            openModal();
+        });
+    }
 
     var closeBtn = document.getElementById("closeModalBtn");
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    if (closeBtn) {
+        closeBtn.addEventListener("click", closeModal);
+    }
 
     var overlay = document.getElementById("modalOverlay");
     if (overlay) {
         overlay.addEventListener("click", function(e) {
-            if (e.target === overlay) closeModal();
+            if (e.target === overlay) {
+                closeModal();
+            }
         });
     }
 
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            closeModal();
+        }
+    });
+
     updateDashboard();
+    renderHighlights();
     displayTable();
 }
 
