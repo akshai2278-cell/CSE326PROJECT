@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Achievement Showcase Portal</title>
+  <style>
+    /* Basic Color Variables */
+    :root {
+      --primary: #1f3b5c;
+      --bg: #f4f6f9;
+      --border: #d9dee5;
+      --text: #222222;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Header and Navigation */
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 16px 20px;
+    }
+
+    .header-box {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 13px;
+      color: #dce4ee;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 14px;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+
+    nav a:hover, nav a:focus {
+      background-color: #162b44;
+      outline: none;
+    }
+
+    /* Main Content Sections */
+    main {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    section {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 18px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 15px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    /* Dashboard Summary Cards & Category Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background-color: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 13px;
+      color: #555555;
+      margin-bottom: 4px;
+    }
+
+    .stat-card strong {
+      font-size: 24px;
+      color: var(--primary);
+    }
+
+    .category-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .category-item {
+      flex: 1 1 160px;
+      background-color: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Simple Two-Div Progress Bar */
+    .progress-text {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #333333;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background-color: #e4e8ee;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: #2e7d32;
+    }
+
+    /* Form Layout & Validation */
+    .message-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .message-success {
+      display: block;
+      background-color: #e6f4ea;
+      color: #1e6b34;
+      border: 1px solid #a8dab5;
+    }
+
+    .message-error {
+      display: block;
+      background-color: #fce8e6;
+      color: #a50e0e;
+      border: 1px solid #f5b7b1;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .error-text {
+      color: #c62828;
+      font-size: 12px;
+      min-height: 16px;
+      margin-top: 3px;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: #eef1f5;
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover, button:focus {
+      background-color: #dde3eb;
+      outline: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover, .btn-primary:focus {
+      background-color: #162b44;
+    }
+
+    /* Search, Filters & Records Table */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-bar input { flex: 2 1 220px; }
+    .filter-bar select { flex: 1 1 130px; }
+
+    .table-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f0f3f7;
+      color: var(--primary);
+    }
+
+    tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    .sub-text {
+      display: block;
+      font-size: 12px;
+      color: #555555;
+      margin-top: 3px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .badge-Verified { background-color: #d4edda; color: #155724; }
+    .badge-Pending  { background-color: #fff3cd; color: #856404; }
+    .badge-Rejected { background-color: #f8d7da; color: #721c24; }
+
+    .action-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 16px;
+      font-size: 13px;
+      color: #555555;
+      margin-top: 24px;
+    }
+
+    /* Mobile Responsive Layout */
+    @media (max-width: 768px) {
+      .header-box { flex-direction: column; align-items: flex-start; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-grid { grid-template-columns: 1fr; }
+      .full-width { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header and Navigation -->
+  <header>
+    <div class="header-box">
+      <div>
+        <h1>Student Achievement Showcase Portal</h1>
+        <p>Centralized Record of Academic, Sports, Cultural &amp; Technical Achievements</p>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#add-record">Add Record</a></li>
+          <li><a href="#showcase">Showcase</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Dashboard Summary -->
+    <section id="dashboard">
+      <h2>Dashboard Summary</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Total Achievements</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Verified</span>
+          <strong id="verifiedCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Pending</span>
+          <strong id="pendingCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Rejected</span>
+          <strong id="rejectedCount">0</strong>
+        </div>
+      </div>
+
+      <h3>Achievements by Category</h3>
+      <div class="category-row">
+        <div class="category-item"><span>Academic</span><strong id="catAcademic">0</strong></div>
+        <div class="category-item"><span>Sports</span><strong id="catSports">0</strong></div>
+        <div class="category-item"><span>Cultural</span><strong id="catCultural">0</strong></div>
+        <div class="category-item"><span>Technical</span><strong id="catTechnical">0</strong></div>
+      </div>
+
+      <p id="progressLabel" class="progress-text">Verification Progress: 0% (0 of 0 Verified)</p>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Add / Update Achievement Form -->
+    <section id="add-record">
+      <h2 id="formHeading">Add Achievement Record</h2>
+      <div id="messageBox" class="message-box"></div>
+
+      <form id="achievementForm" novalidate>
+        <input type="hidden" id="editId" value="">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="e.g., Rohan Kumar">
+            <span id="errName" class="error-text"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="regNo">Registration Number</label>
+            <input type="text" id="regNo" placeholder="e.g., 12601425">
+            <span id="errRegNo" class="error-text"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="department">Department</label>
+            <select id="department">
+              <option value="">-- Select Department --</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Electronics & Comm.">Electronics &amp; Comm.</option>
+              <option value="Civil Engineering">Civil Engineering</option>
+              <option value="Management">Management</option>
+            </select>
+            <span id="errDept" class="error-text"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="">-- Select Category --</option>
+              <option value="Academic">Academic</option>
+              <option value="Sports">Sports</option>
+              <option value="Cultural">Cultural</option>
+              <option value="Technical">Technical</option>
+            </select>
+            <span id="errCategory" class="error-text"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="year">Year</label>
+            <select id="year">
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+            </select>
+            <span id="errYear" class="error-text"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Verification Status</label>
+            <select id="status">
+              <option value="Pending">Pending</option>
+              <option value="Verified">Verified</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <span id="errStatus" class="error-text"></span>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="eventTitle">Event / Achievement Title</label>
+            <input type="text" id="eventTitle" placeholder="e.g., Smart India Hackathon - 1st Prize">
+            <span id="errEvent" class="error-text"></span>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="description">Description / Remarks</label>
+            <textarea id="description" rows="3" placeholder="Enter short details about the achievement..."></textarea>
+            <span id="errDesc" class="error-text"></span>
+          </div>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" id="submitBtn" class="btn-primary">Add Achievement</button>
+          <button type="button" id="clearFormBtn">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Section 3: Searchable Showcase -->
+    <section id="showcase">
+      <h2>Searchable Achievement Showcase</h2>
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search by name, reg no, department, or event...">
+        <select id="filterCategory">
+          <option value="All">All Categories</option>
+          <option value="Academic">Academic</option>
+          <option value="Sports">Sports</option>
+          <option value="Cultural">Cultural</option>
+          <option value="Technical">Technical</option>
+        </select>
+        <select id="filterYear">
+          <option value="All">All Years</option>
+          <option value="2026">2026</option>
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+        </select>
+        <select id="filterStatus">
+          <option value="All">All Statuses</option>
+          <option value="Verified">Verified</option>
+          <option value="Pending">Pending</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+        <button type="button" id="resetFiltersBtn">Reset Filters</button>
+      </div>
+
+      <div class="table-top">
+        <span id="resultsCount">Showing 0 of 0 records</span>
+        <button type="button" id="restoreDataBtn">Restore Sample Data</button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Department</th>
+              <th>Category</th>
+              <th>Event &amp; Details</th>
+              <th>Year</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Student Achievement Showcase Portal | CSE 326 Internet Programming Project</p>
+  </footer>
+
+  <script>
+    // Storage key and 6 realistic sample records
+    var STORAGE_KEY = "student_achievement_portal_data";
+    var sampleAchievements = [
+      { id: 101, name: "Aarav Sharma", regNo: "12601425", dept: "Computer Science", category: "Technical", year: "2026", event: "Smart India Hackathon", status: "Verified", desc: "Won 1st Prize in Software Edition for building a campus helpdesk app." },
+      { id: 102, name: "Rohan Verma", regNo: "12502841", dept: "Mechanical Engineering", category: "Sports", year: "2025", event: "Inter-University Cricket Tournament", status: "Verified", desc: "Selected as Best Bowler and led the university team to the final." },
+      { id: 103, name: "Priya Nair", regNo: "12603910", dept: "Electronics & Comm.", category: "Technical", year: "2026", event: "National Robotics Challenge", status: "Pending", desc: "Secured 2nd position in autonomous line-follower robot track." },
+      { id: 104, name: "Ananya Gupta", regNo: "12405512", dept: "Management", category: "Cultural", year: "2024", event: "Annual Cultural Fest", status: "Verified", desc: "Winner in Classical Solo Dance competition among 25 colleges." },
+      { id: 105, name: "Kabir Malhotra", regNo: "12506188", dept: "Civil Engineering", category: "Academic", year: "2025", event: "Best Paper Presentation", status: "Pending", desc: "Presented research paper on eco-friendly concrete blocks at tech seminar." },
+      { id: 106, name: "Sneha Patel", regNo: "12304790", dept: "Computer Science", category: "Sports", year: "2023", event: "Inter-College Badminton", status: "Rejected", desc: "Reached women's singles semifinals; waiting for signed certificate upload." }
+    ];
+
+    var achievements = [];
+    var editingId = null;
+
+    // Load saved records from localStorage or use sample data
+    function loadAchievements() {
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          achievements = JSON.parse(saved);
+        } else {
+          achievements = JSON.parse(JSON.stringify(sampleAchievements));
+          saveAchievements();
+        }
+      } catch (error) {
+        achievements = JSON.parse(JSON.stringify(sampleAchievements));
+      }
+    }
+
+    // Save current achievements list to localStorage
+    function saveAchievements() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(achievements));
+      } catch (error) {
+        showMessage("Unable to save data in browser storage.", "error");
+      }
+    }
+
+    // Escape special HTML characters before putting text into HTML
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // Display success or error banner above the form
+    function showMessage(text, type) {
+      var box = document.getElementById("messageBox");
+      box.textContent = text;
+      if (type === "success") {
+        box.className = "message-box message-success";
+      } else {
+        box.className = "message-box message-error";
+      }
+    }
+
+    // Update KPI cards, category counts, and progress bar
+    function updateDashboard() {
+      var total = achievements.length;
+      var verified = 0, pending = 0, rejected = 0;
+      var academic = 0, sports = 0, cultural = 0, technical = 0;
+
+      for (var i = 0; i < achievements.length; i++) {
+        var item = achievements[i];
+        if (item.status === "Verified") verified++;
+        else if (item.status === "Pending") pending++;
+        else if (item.status === "Rejected") rejected++;
+
+        if (item.category === "Academic") academic++;
+        else if (item.category === "Sports") sports++;
+        else if (item.category === "Cultural") cultural++;
+        else if (item.category === "Technical") technical++;
+      }
+
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("verifiedCount").textContent = verified;
+      document.getElementById("pendingCount").textContent = pending;
+      document.getElementById("rejectedCount").textContent = rejected;
+
+      document.getElementById("catAcademic").textContent = academic;
+      document.getElementById("catSports").textContent = sports;
+      document.getElementById("catCultural").textContent = cultural;
+      document.getElementById("catTechnical").textContent = technical;
+
+      var percent = total > 0 ? Math.round((verified / total) * 100) : 0;
+      document.getElementById("progressLabel").textContent =
+        "Verification Progress: " + percent + "% (" + verified + " of " + total + " Verified)";
+      document.getElementById("progressFill").style.width = percent + "%";
+    }
+
+    // Filter and render rows in the showcase table
+    function displayTable() {
+      var query = document.getElementById("searchInput").value.trim().toLowerCase();
+      var catFilter = document.getElementById("filterCategory").value;
+      var yearFilter = document.getElementById("filterYear").value;
+      var statusFilter = document.getElementById("filterStatus").value;
+
+      var filtered = [];
+      for (var i = 0; i < achievements.length; i++) {
+        var rec = achievements[i];
+        var matchSearch =
+          query === "" ||
+          rec.name.toLowerCase().indexOf(query) !== -1 ||
+          rec.regNo.toLowerCase().indexOf(query) !== -1 ||
+          rec.dept.toLowerCase().indexOf(query) !== -1 ||
+          rec.event.toLowerCase().indexOf(query) !== -1;
+
+        var matchCat = (catFilter === "All" || rec.category === catFilter);
+        var matchYear = (yearFilter === "All" || rec.year === yearFilter);
+        var matchStatus = (statusFilter === "All" || rec.status === statusFilter);
+
+        if (matchSearch && matchCat && matchYear && matchStatus) {
+          filtered.push(rec);
+        }
+      }
+
+      document.getElementById("resultsCount").textContent =
+        "Showing " + filtered.length + " of " + achievements.length + " records";
+
+      var tbody = document.getElementById("tableBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7">No achievement records match your search or filters.</td></tr>';
+        return;
+      }
+
+      var rowsHtml = "";
+      for (var j = 0; j < filtered.length; j++) {
+        var r = filtered[j];
+        var verifyBtnText = (r.status === "Verified") ? "Unverify" : "Verify";
+        rowsHtml +=
+          "<tr>" +
+            "<td><strong>" + escapeHtml(r.name) + "</strong><span class='sub-text'>Reg: " + escapeHtml(r.regNo) + "</span></td>" +
+            "<td>" + escapeHtml(r.dept) + "</td>" +
+            "<td>" + escapeHtml(r.category) + "</td>" +
+            "<td><strong>" + escapeHtml(r.event) + "</strong><span class='sub-text'>" + escapeHtml(r.desc) + "</span></td>" +
+            "<td>" + escapeHtml(r.year) + "</td>" +
+            "<td><span class='badge badge-" + escapeHtml(r.status) + "'>" + escapeHtml(r.status) + "</span></td>" +
+            "<td><div class='action-group'>" +
+              "<button type='button' class='action-btn' onclick='toggleVerify(" + r.id + ")'>" + verifyBtnText + "</button>" +
+              "<button type='button' class='action-btn' onclick='editRecord(" + r.id + ")'>Edit</button>" +
+              "<button type='button' class='action-btn' onclick='deleteRecord(" + r.id + ")'>Delete</button>" +
+            "</div></td>" +
+          "</tr>";
+      }
+      tbody.innerHTML = rowsHtml;
+    }
+
+    // Clear all inline validation messages
+    function clearErrors() {
+      var errorIds = ["errName", "errRegNo", "errDept", "errCategory", "errYear", "errStatus", "errEvent", "errDesc"];
+      for (var i = 0; i < errorIds.length; i++) {
+        document.getElementById(errorIds[i]).textContent = "";
+      }
+    }
+
+    // Validate form inputs using simple RegExp and length checks
+    function validateForm() {
+      clearErrors();
+      var isValid = true;
+
+      var name = document.getElementById("studentName").value.trim();
+      var regNo = document.getElementById("regNo").value.trim();
+      var dept = document.getElementById("department").value;
+      var category = document.getElementById("category").value;
+      var eventTitle = document.getElementById("eventTitle").value.trim();
+      var desc = document.getElementById("description").value.trim();
+
+      var nameRegex = /^[A-Za-z\s]{3,50}$/;
+      var regNoRegex = /^[0-9]{6,10}$/;
+
+      if (!nameRegex.test(name)) {
+        document.getElementById("errName").textContent = "Enter 3 to 50 letters only.";
+        isValid = false;
+      }
+      if (!regNoRegex.test(regNo)) {
+        document.getElementById("errRegNo").textContent = "Enter 6 to 10 digits only (e.g., 12601425).";
+        isValid = false;
+      }
+      if (dept === "") {
+        document.getElementById("errDept").textContent = "Please select a department.";
+        isValid = false;
+      }
+      if (category === "") {
+        document.getElementById("errCategory").textContent = "Please select a category.";
+        isValid = false;
+      }
+      if (eventTitle.length < 3) {
+        document.getElementById("errEvent").textContent = "Event title must be at least 3 characters.";
+        isValid = false;
+      }
+      if (desc.length < 10) {
+        document.getElementById("errDesc").textContent = "Description must be at least 10 characters.";
+        isValid = false;
+      }
+      return isValid;
+    }
+
+    // Add a new record or update an existing one
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      if (!validateForm()) {
+        showMessage("Please fix the validation errors highlighted below.", "error");
+        return;
+      }
+
+      var recordData = {
+        id: editingId !== null ? editingId : Date.now(),
+        name: document.getElementById("studentName").value.trim(),
+        regNo: document.getElementById("regNo").value.trim(),
+        dept: document.getElementById("department").value,
+        category: document.getElementById("category").value,
+        year: document.getElementById("year").value,
+        status: document.getElementById("status").value,
+        event: document.getElementById("eventTitle").value.trim(),
+        desc: document.getElementById("description").value.trim()
+      };
+
+      if (editingId !== null) {
+        for (var i = 0; i < achievements.length; i++) {
+          if (achievements[i].id === editingId) {
+            achievements[i] = recordData;
+            break;
+          }
+        }
+        showMessage("Achievement record updated successfully.", "success");
+      } else {
+        achievements.unshift(recordData);
+        showMessage("New student achievement added successfully.", "success");
+      }
+
+      saveAchievements();
+      resetForm();
+      updateDashboard();
+      displayTable();
+    }
+
+    // Load a record into the form for editing
+    function editRecord(id) {
+      for (var i = 0; i < achievements.length; i++) {
+        if (achievements[i].id === id) {
+          var rec = achievements[i];
+          editingId = id;
+          document.getElementById("editId").value = id;
+          document.getElementById("studentName").value = rec.name;
+          document.getElementById("regNo").value = rec.regNo;
+          document.getElementById("department").value = rec.dept;
+          document.getElementById("category").value = rec.category;
+          document.getElementById("year").value = rec.year;
+          document.getElementById("status").value = rec.status;
+          document.getElementById("eventTitle").value = rec.event;
+          document.getElementById("description").value = rec.desc;
+
+          document.getElementById("formHeading").textContent = "Update Achievement Record";
+          document.getElementById("submitBtn").textContent = "Update Achievement";
+          clearErrors();
+          document.getElementById("add-record").scrollIntoView();
+          break;
+        }
+      }
+    }
+
+    // Toggle a record between Pending and Verified
+    function toggleVerify(id) {
+      for (var i = 0; i < achievements.length; i++) {
+        if (achievements[i].id === id) {
+          if (achievements[i].status === "Verified") {
+            achievements[i].status = "Pending";
+          } else {
+            achievements[i].status = "Verified";
+          }
+          saveAchievements();
+          updateDashboard();
+          displayTable();
+          showMessage("Updated status for " + achievements[i].name + " to " + achievements[i].status + ".", "success");
+          break;
+        }
+      }
+    }
+
+    // Delete a record by ID
+    function deleteRecord(id) {
+      var updatedList = [];
+      var deletedName = "";
+      for (var i = 0; i < achievements.length; i++) {
+        if (achievements[i].id === id) {
+          deletedName = achievements[i].name;
+        } else {
+          updatedList.push(achievements[i]);
+        }
+      }
+      achievements = updatedList;
+      if (editingId === id) {
+        resetForm();
+      }
+      saveAchievements();
+      updateDashboard();
+      displayTable();
+      showMessage("Deleted achievement record for " + deletedName + ".", "success");
+    }
+
+    // Reset form fields back to Add mode
+    function resetForm() {
+      editingId = null;
+      document.getElementById("editId").value = "";
+      document.getElementById("achievementForm").reset();
+      document.getElementById("formHeading").textContent = "Add Achievement Record";
+      document.getElementById("submitBtn").textContent = "Add Achievement";
+      clearErrors();
+    }
+
+    // Reset all search and dropdown filters
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("filterCategory").value = "All";
+      document.getElementById("filterYear").value = "All";
+      document.getElementById("filterStatus").value = "All";
+      displayTable();
+    }
+
+    // Restore the 6 original sample records
+    function restoreSampleData() {
+      achievements = JSON.parse(JSON.stringify(sampleAchievements));
+      saveAchievements();
+      resetForm();
+      resetFilters();
+      updateDashboard();
+      showMessage("Sample student achievement data restored.", "success");
+    }
+
+    // Connect buttons and inputs to their event handlers
+    document.getElementById("achievementForm").addEventListener("submit", handleFormSubmit);
+    document.getElementById("clearFormBtn").addEventListener("click", resetForm);
+    document.getElementById("searchInput").addEventListener("input", displayTable);
+    document.getElementById("filterCategory").addEventListener("change", displayTable);
+    document.getElementById("filterYear").addEventListener("change", displayTable);
+    document.getElementById("filterStatus").addEventListener("change", displayTable);
+    document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+    document.getElementById("restoreDataBtn").addEventListener("click", restoreSampleData);
+
+    // Initialize the portal on page load
+    loadAchievements();
+    updateDashboard();
+    displayTable();
+  </script>
+</body>
+</html>
