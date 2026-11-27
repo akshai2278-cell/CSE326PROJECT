@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Record | Student Achievement Showcase Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header>
+        <div class="header-box">
+            <div>
+                <h1>Student Achievement Showcase Portal</h1>
+                <p>Centralized Record of Academic, Sports, Cultural &amp; Technical Achievements</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="add-record.html" class="active">Add Record</a></li>
+                    <li><a href="showcase.html">Showcase</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Add / Update Achievement Form -->
+        <section id="add-record">
+            <h2 id="formHeading">Add Achievement Record</h2>
+            <div id="messageBox" class="message-box"></div>
+
+            <form id="achievementForm" novalidate>
+                <input type="hidden" id="editId" value="">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" placeholder="e.g., Rohan Kumar">
+                        <span id="errName" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regNo">Registration Number</label>
+                        <input type="text" id="regNo" placeholder="e.g., 12601425">
+                        <span id="errRegNo" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department">
+                            <option value="">-- Select Department --</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Electronics & Comm.">Electronics &amp; Comm.</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Management">Management</option>
+                        </select>
+                        <span id="errDept" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="">-- Select Category --</option>
+                            <option value="Academic">Academic</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="Technical">Technical</option>
+                        </select>
+                        <span id="errCategory" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Year</label>
+                        <select id="year">
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                        </select>
+                        <span id="errYear" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Verification Status</label>
+                        <select id="status">
+                            <option value="Pending">Pending</option>
+                            <option value="Verified">Verified</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                        <span id="errStatus" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="eventTitle">Event / Achievement Title</label>
+                        <input type="text" id="eventTitle" placeholder="e.g., Smart India Hackathon - 1st Prize">
+                        <span id="errEvent" class="error-text"></span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Description / Remarks</label>
+                        <textarea id="description" rows="3" placeholder="Enter short details about the achievement..."></textarea>
+                        <span id="errDesc" class="error-text"></span>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="submitBtn" class="btn-primary">Add Achievement</button>
+                    <button type="button" id="clearFormBtn">Clear Form</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Student Achievement Showcase Portal | CSE 326 Internet Programming Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

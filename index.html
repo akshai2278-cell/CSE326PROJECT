@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Student Achievement Showcase Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header>
+        <div class="header-box">
+            <div>
+                <h1>Student Achievement Showcase Portal</h1>
+                <p>Centralized Record of Academic, Sports, Cultural &amp; Technical Achievements</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Dashboard</a></li>
+                    <li><a href="add-record.html">Add Record</a></li>
+                    <li><a href="showcase.html">Showcase</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Dashboard Summary Section -->
+        <section id="dashboard">
+            <h2>Dashboard Summary</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Achievements</span>
+                    <strong id="totalCount">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Verified</span>
+                    <strong id="verifiedCount">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Pending</span>
+                    <strong id="pendingCount">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Rejected</span>
+                    <strong id="rejectedCount">0</strong>
+                </div>
+            </div>
+
+            <h3>Achievements by Category</h3>
+            <div class="category-row">
+                <div class="category-item"><span>Academic</span><strong id="catAcademic">0</strong></div>
+                <div class="category-item"><span>Sports</span><strong id="catSports">0</strong></div>
+                <div class="category-item"><span>Cultural</span><strong id="catCultural">0</strong></div>
+                <div class="category-item"><span>Technical</span><strong id="catTechnical">0</strong></div>
+            </div>
+
+            <p id="progressLabel" class="progress-text">Verification Progress: 0% (0 of 0 Verified)</p>
+            <div class="progress-track">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Student Achievement Showcase Portal | CSE 326 Internet Programming Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

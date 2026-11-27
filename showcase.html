@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showcase | Student Achievement Showcase Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header>
+        <div class="header-box">
+            <div>
+                <h1>Student Achievement Showcase Portal</h1>
+                <p>Centralized Record of Academic, Sports, Cultural &amp; Technical Achievements</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Dashboard</a></li>
+                    <li><a href="add-record.html">Add Record</a></li>
+                    <li><a href="showcase.html" class="active">Showcase</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Searchable Showcase -->
+        <section id="showcase">
+            <h2>Searchable Achievement Showcase</h2>
+            <div class="filter-bar">
+                <input type="text" id="searchInput" placeholder="Search by name, reg no, department, or event...">
+                <select id="filterCategory">
+                    <option value="All">All Categories</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Technical">Technical</option>
+                </select>
+                <select id="filterYear">
+                    <option value="All">All Years</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                </select>
+                <select id="filterStatus">
+                    <option value="All">All Statuses</option>
+                    <option value="Verified">Verified</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+                <button type="button" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+
+            <div class="table-top">
+                <span id="resultsCount">Showing 0 of 0 records</span>
+                <button type="button" id="restoreDataBtn">Restore Sample Data</button>
+            </div>
+
+            <div id="messageBox" class="message-box"></div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Department</th>
+                            <th>Category</th>
+                            <th>Event &amp; Details</th>
+                            <th>Year</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Student Achievement Showcase Portal | CSE 326 Internet Programming Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
